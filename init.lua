@@ -747,87 +747,6 @@ require('lazy').setup({
             },
           },
         },
-        tailwindcss = {
-          cmd = {
-            'tailwindcss-language-server',
-            '--stdio',
-          },
-          filetypes = {
-            'aspnetcorerazor',
-            'astro',
-            'astro-markdown',
-            'blade',
-            'clojure',
-            'django-html',
-            'htmldjango',
-            'edge',
-            'eelixir',
-            'elixir',
-            'ejs',
-            'erb',
-            'eruby',
-            'gohtml',
-            'gohtmltmpl',
-            'haml',
-            'handlebars',
-            'hbs',
-            'html',
-            'htmlangular',
-            'html-eex',
-            'heex',
-            'jade',
-            'leaf',
-            'liquid',
-            'markdown',
-            'mdx',
-            'mustache',
-            'njk',
-            'nunjucks',
-            'php',
-            'razor',
-            'slim',
-            'twig',
-            'css',
-            'less',
-            'postcss',
-            'sass',
-            'scss',
-            'stylus',
-            'sugarss',
-            'javascript',
-            'javascriptreact',
-            'reason',
-            'rescript',
-            'typescript',
-            'typescriptreact',
-            'vue',
-            'svelte',
-            'templ',
-          },
-          settings = {
-            tailwindCSS = {
-              classAttributes = { 'class', 'className', 'class:list', 'classList', 'ngClass' },
-              includeLanguages = {
-                eelixir = 'html-eex',
-                elixir = 'phoenix-heex',
-                eruby = 'erb',
-                heex = 'phoenix-heex',
-                htmlangular = 'html',
-                templ = 'html',
-              },
-              lint = {
-                cssConflict = 'warning',
-                invalidApply = 'error',
-                invalidConfigPath = 'error',
-                invalidScreen = 'error',
-                invalidTailwindDirective = 'error',
-                invalidVariant = 'error',
-                recommendedVariantOrder = 'warning',
-              },
-              validate = true,
-            },
-          },
-        },
       }
 
       -- Ensure the servers and tools above are installed
@@ -851,7 +770,6 @@ require('lazy').setup({
         'prettierd', -- Used to format JavaScript/CSS (daemon)
         'prettier', -- Used to format JavaScript/CSS
         'emmet_language_server', -- Used for Emmet completions (VS Code)
-        'djlint', -- Used for linting Django
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
@@ -865,7 +783,8 @@ require('lazy').setup({
             -- by the server configuration above. Useful when disabling
             -- certain features of an LSP (for example, turning off formatting for ts_ls)
             server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-            require('lspconfig')[server_name].setup(server)
+            -- require('lspconfig')[server_name].setup(server)
+            vim.lsp.config.server_name.setup { server }
           end,
         },
       }
@@ -910,16 +829,9 @@ require('lazy').setup({
         -- You can use 'stop_after_first' to run the first available formatter from the list
         javascript = { 'prettierd', 'prettier', stop_after_first = true },
         css = { 'prettierd', 'prettier', stop_after_first = true },
-        htmldjango = { 'djlint' },
         html = { 'prettierd', 'prettier', stop_after_first = true },
         json = { 'prettierd', 'prettier', stop_after_first = true },
-      },
-      formatters = {
-        djlint = {
-          command = 'djlint',
-          args = { '--reformat', '--indent', '2', '-' },
-          stdin = true,
-        },
+        markdown = { 'prettierd', 'prettier', stop_after_first = true },
       },
     },
   },
@@ -1131,7 +1043,7 @@ require('lazy').setup({
   --    This is the easiest way to modularize your config.
   --
   --  Uncomment the following line and add your plugins to `lua/custom/plugins/*.lua` to get going.
-  -- { import = 'custom.plugins' },
+  { import = 'custom.plugins' },
   --
   -- For additional information with loading, sourcing and examples see `:help lazy.nvim-🔌-plugin-spec`
   -- Or use telescope!
@@ -1159,6 +1071,5 @@ require('lazy').setup({
   },
 })
 
-require('lspconfig').djlsp.setup {}
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
